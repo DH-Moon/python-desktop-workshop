@@ -14,7 +14,7 @@ The application supports both **Windows and macOS**.
 - **Python packages:** Install the dependencies listed in `requirements.txt`.
 - **Internet connection:** Needed for the initial package installation and for online nuclear data retrieval. Some bundled or cached data can be used offline.
 
-**Note:** Python 3.12 and 3.13 are recommended for workshop setup, but they are not strict requirements. Python 3.11 has been verified to work on macOS. Compatibility of the complete application on Windows has not yet been verified, so Windows participants should test it before the workshop.
+**Note:** Python 3.12 and 3.13 are recommended for workshop setup, but they are not strict requirements. The application has also been successfully run with Python 3.11 on macOS. Windows installation and virtual-environment setup have been tested; individual features may still depend on the local network and system configuration.
 
 Download Python from the [official Python website](https://www.python.org/downloads/).
 
@@ -101,25 +101,39 @@ deactivate
 
 ## 5. Installation — Windows (PowerShell)
 
-**Step 1.** Open the project directory in File Explorer.
+**Step 1. Install Python (if needed).** Download a Python 3.12 or 3.13 installer from [python.org](https://www.python.org/downloads/windows/).
+
+- In the traditional Windows installer, **check `Add python.exe to PATH`** (sometimes shown as `Add Python to PATH`) before clicking **Install Now**. **Recommended, not mandatory:** this makes `python` accessible directly from a terminal. The `py` launcher can work even when `python` is not on PATH.
+- If Python is already installed and `py --version` works, you do not need to reinstall it just to enable PATH.
+- If you install Python now, **close and reopen PowerShell** before checking the commands.
+
+**Step 2.** Open the project directory in File Explorer.
 
 Right-click inside the folder and select **Open in Terminal** (PowerShell). Make sure the terminal is in the folder containing `main.py`.
 
-**Step 2.** Check your Python version (Python **3.12 or 3.13 is recommended**; **3.11 also works**):
+**Step 3.** Check your Python version (**3.12 or 3.13 recommended**; **3.11 has also been verified on macOS**):
 
 ```powershell
 py --version
 ```
 
-**Step 3.** Create a virtual environment:
+You can also check whether the PATH option is working:
+
+```powershell
+python --version
+```
+
+If `py` is not recognized but `python` works, use `python` in the next step. If neither command works, confirm that Python is installed, reopen PowerShell, and review the PATH setting.
+
+**Step 4.** Create a virtual environment:
 
 ```powershell
 py -m venv .venv
 ```
 
-If `py` is not recognized, try `python` instead (for both Steps 2 and 3). If several Python versions are installed and you specifically want Python 3.11, use `py -3.11 -m venv .venv` in Step 3.
+If you used `python --version` instead of `py --version`, use `python -m venv .venv`. When multiple Python versions are installed, `py -3.12 -m venv .venv` selects Python 3.12 explicitly (if installed).
 
-**Step 4.** Activate the virtual environment:
+**Step 5.** Activate the virtual environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -127,13 +141,34 @@ If `py` is not recognized, try `python` instead (for both Steps 2 and 3). If sev
 
 You should see `(.venv)` at the beginning of your terminal prompt.
 
-**Step 5.** Install the required packages:
+**If PowerShell reports that running scripts is disabled:** You can enable activation scripts for your Windows user account by running the following command in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+If a confirmation prompt appears, enter **`Y`** and press **Enter**. Then retry:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+This changes the execution policy **for your Windows user account** (not for all users) and persists across terminal sessions. `RemoteSigned` permits local scripts while requiring appropriate signatures for scripts downloaded from the internet. **Use this option only if permitted by your organization's IT policy.** If a company-managed computer enforces a stricter Group Policy, the change may not take effect.
+
+**Alternative — no execution-policy change required:** You do **not** need to activate the virtual environment to install packages or run this application. Skip activation and use:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+**Step 6.** Install the required packages:
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-**Step 6.** Run Nuclear Toolbox:
+**Step 7.** Run Nuclear Toolbox:
 
 ```powershell
 python main.py
@@ -141,17 +176,10 @@ python main.py
 
 The Nuclear Toolbox GUI should appear.
 
-**Step 7 (optional).** When finished, deactivate the environment:
+**Step 8 (optional).** When finished, deactivate the environment:
 
 ```powershell
 deactivate
-```
-
-**If PowerShell blocks activation:** You can skip Step 4 and use the virtual environment's Python directly, without changing PowerShell security settings:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
 ```
 
 ## 6. Running the Program Again
@@ -180,7 +208,7 @@ Afterward, type `deactivate` if you want to exit the virtual environment. Closin
 
 **Python is not recognized**
 
-Install Python from python.org. On Windows, make sure Python or the Python launcher (`py`) is available from the terminal. Restart the terminal after installing Python.
+Install Python from python.org. On Windows, selecting **Add python.exe to PATH** in the traditional installer is recommended for terminal use. Open a **new** PowerShell window, then try `py --version` and `python --version`. If `py` works, you can still create the virtual environment with `py -m venv .venv` even if `python` is not on PATH.
 
 **`ModuleNotFoundError`**
 
@@ -188,7 +216,7 @@ Check that the virtual environment is activated, and run `python -m pip install 
 
 **PowerShell says running scripts is disabled**
 
-Use the direct `.\.venv\Scripts\python.exe` commands in Section 5. Activation is convenient but not required.
+See **Section 5, Step 5**. You can either run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` (if allowed by your IT policy), confirm with `Y` when prompted, and activate again; **or** avoid changing the policy by using `.\.venv\Scripts\python.exe` directly. Activation is convenient but not required.
 
 **Missing nuclear data**
 
@@ -204,3 +232,9 @@ Internet access may be restricted by the remote data server. The bundled default
 - Windows and macOS use the same Python source files.
 - The `.venv` directory is created separately on each computer and should not be distributed.
 - CERN ROOT is optional and is only needed to compile and run exported ROOT plotting code.
+
+## References
+
+- [Python documentation — Using Python on Windows (Python 3.13)](https://docs.python.org/3.13/using/windows.html)
+- [Python documentation — `venv`](https://docs.python.org/3/library/venv.html)
+- [Microsoft Learn — PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
