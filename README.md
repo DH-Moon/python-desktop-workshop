@@ -1,6 +1,8 @@
 # python-desktop-workshop
 Building Desktop Applications with Python (PySide6)
 
+<img width="1129" height="850" alt="com_cap" src="https://github.com/user-attachments/assets/5cbb9760-0f11-4060-9bba-3e209e86bee4" />
+
 # Nuclear Toolbox — Installation Guide
 
 Nuclear Toolbox is a desktop GUI application developed using Python and PySide6 for nuclear physics and nuclear data analysis.
