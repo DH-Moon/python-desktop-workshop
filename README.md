@@ -240,3 +240,31 @@ Internet access may be restricted by the remote data server. The bundled default
 - [Python documentation — Using Python on Windows (Python 3.13)](https://docs.python.org/3.13/using/windows.html)
 - [Python documentation — `venv`](https://docs.python.org/3/library/venv.html)
 - [Microsoft Learn — PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
+## Nuclear Data Sources and Acknowledgements
+
+This software was developed for non-commercial research and educational purposes.
+
+The Nuclear Data Viewer utilizes experimental and evaluated nuclear reaction data from publicly available nuclear data libraries.
+
+### 1. EXFOR (IAEA Nuclear Data Services)
+
+Experimental nuclear reaction data are provided by the EXFOR database, maintained by the International Network of Nuclear Reaction Data Centres (NRDC) under the auspices of the International Atomic Energy Agency (IAEA).
+
+- Website: https://www-nds.iaea.org/exfor/
+- Reference: N. Otuka et al., "Towards a More Complete and Accurate Experimental Nuclear Reaction Data Library (EXFOR)," *Nuclear Data Sheets* **120**, 272–276 (2014).
+- DOI: https://doi.org/10.1016/j.nds.2014.07.065
+
+### 2. TENDL (TALYS-based Evaluated Nuclear Data Library)
+
+Evaluated nuclear reaction data are obtained from the TENDL library, developed using the TALYS nuclear model code system.
+
+- Website: https://tendl.imperial.ac.uk/
+- Reference: A.J. Koning et al., "TENDL: Complete Nuclear Data Library for Innovative Nuclear Science and Technology," *Nuclear Data Sheets* **155**, 1–55 (2019).
+- DOI: https://doi.org/10.1016/j.nds.2019.01.002
+
+### Disclaimer
+
+This is an independently developed software project.
+
+Users should verify the accuracy and applicability of nuclear data and calculation results before using them for scientific research.
